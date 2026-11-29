@@ -29,7 +29,7 @@ npm run preview  # serves built dist/
 - `src/components/` — GatewayCard, ProjectCard (card → demo/write-up, GitHub mark → repo), PokeBall, JourneyTimeline, PhotoGrid, EducationSection, Gallery
 - `src/data/` — `about.ts` (bio + journey timeline), `courses.json`, `links.ts`, `projects.ts` (home project cards), `photography.ts`
 - `src/assets/` — images optimized through `astro:assets` (auto WebP at build)
-- `public/` — served verbatim at stable URLs: `Resume.pdf`, OG/social images, favicons, and `blog/` (see below)
+- `public/` — served verbatim at stable URLs: OG/social images, favicons, and `blog/` (see below)
 
 ## Deployment gotcha
 
@@ -76,5 +76,4 @@ which would run on every CI deploy), so install it ad hoc when you want to run i
 
 ## Future work
 
-- **Update `public/Resume.pdf`** — still the v1 file.
 - **Republish the unpublished ML "from-scratch" series** (low priority) — 12 posts recovered into `drafts/` (outside the content collection, so invisible to the build) in original Jekyll/kramdown form. To publish: convert Jekyll-isms (Liquid URLs, kramdown img attrs, MathJax→KaTeX `aligned`), add frontmatter, move to `src/content/blog/`, copy assets to `public/blog/assets/`. See `drafts/README.md`.
