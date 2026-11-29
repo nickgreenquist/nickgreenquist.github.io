@@ -63,6 +63,12 @@ export const links: SiteLink[] = [
     description: "Every course I've taken.",
   },
   {
+    href: '/Resume.pdf',
+    label: 'Resume',
+    description: 'PDF (kept current).',
+    external: true,
+  },
+  {
     href: 'https://www.goodreads.com/user/show/26809953-nick-greenquist',
     label: 'Reading',
     description: 'My full reading history on Goodreads',
@@ -92,39 +98,35 @@ function pick(label: string): SiteLink {
 /** Hamburger menu labels "Reading" as "Goodreads"; the gateway grid keeps "Reading". */
 const goodreads: SiteLink = { ...pick('Reading'), label: 'Goodreads' };
 
-/** Always-visible header links on desktop: the work destinations first. */
-export const navLinks: SiteLink[] = [
-  pick('Projects'),
-  pick('GitHub'),
-  pick('LinkedIn'),
-];
-
 /**
- * Header hamburger menu: same links as the section above, stacked. Work
- * destinations come first; the personal ones follow the divider. Education
- * stays reachable at /education but is no longer listed.
+ * Header hamburger menu: same links as the section above, stacked, with the
+ * social links (GitHub, LinkedIn, Instagram) grouped at the bottom and Contact
+ * pinned last. Split into two groups so the menu can render a divider between.
  */
 export const menuSectionLinks: SiteLink[] = [
   pick('Projects'),
   pick('Blog'),
   pick('Publications'),
-  pick('GitHub'),
-  pick('LinkedIn'),
-  pick('Contact'),
-];
-
-export const menuBottomLinks: SiteLink[] = [
   pick('Photography'),
   pick('Travel Map'),
   pick('Wrestling'),
+  pick('Education'),
   goodreads,
+];
+
+export const menuBottomLinks: SiteLink[] = [
+  pick('Resume'),
+  pick('GitHub'),
+  pick('LinkedIn'),
   instagram,
+  pick('Contact'),
 ];
 
 /**
  * Home page "Links" grid: same links and order as the hamburger menu, except
  * "Reading" keeps its label here (the menu relabels it "Goodreads").
  */
-export const gatewayLinks: SiteLink[] = [...menuSectionLinks, ...menuBottomLinks].map((l) =>
-  l === goodreads ? pick('Reading') : l,
-);
+export const gatewayLinks: SiteLink[] = [
+  ...menuSectionLinks.map((l) => (l === goodreads ? pick('Reading') : l)),
+  ...menuBottomLinks,
+];

@@ -20,7 +20,7 @@ image: "/blog/assets/MissingNoZero/board_gen6.png"
 
 - #1 in six generations (gens 1, 2, 4, 6, 7 and 9).
 - Pure self-play: it only ever learned from games against itself. No human games.
-- Small and cheap: about 3M parameters. Gen 1 trained on my laptop in about 40 hours, and the whole project (six generations) cost about \$2,120 in rented GPUs.
+- Small and cheap: about 3M parameters. Gen 1 trained on my laptop in about 40 hours, and the whole project (six generations) cost about \$2,006 in rented GPUs.
 
 ## Real games on the public ladder
 
@@ -159,7 +159,7 @@ I'm not sharing the code or weights for now. Showdown's bot policy is brand new,
 | 7 | 600M | rented GPU | ~4 days | ~\$220 |
 | 9 | 800M | rented GPU | ~8 days | ~\$280 |
 
-The table covers each final network's own run. The whole project (dead ends and tests included) cost about \$2,120 in rented GPUs.
+The table covers each final network's own run. The whole project (dead ends and tests included) cost about \$2,006 in rented GPUs.
 
 ## Measuring strength offline
 

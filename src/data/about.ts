@@ -6,27 +6,9 @@ import googleLogo from '../assets/journey/google.svg';
 
 export const headline = "Nick Greenquist";
 
-export const subhead = "Senior Software Engineer at Google Play. I build recommendation infrastructure that other teams adopt.";
+export const subhead = "Senior Software Engineer @ Google · Machine Learning · Recommender Systems";
 
-export const bioIntro = `For seven years I've worked on <a href="https://play.google.com/store/games">Google Play Store Personalization</a>: candidate generation, ranking features and serving infrastructure for the recommender systems that connect billions of Android users with their next app or game. My best work follows one pattern: solve a problem for one surface, then build it so the next team adopts it instead of rebuilding it.`;
-
-/** Shared platforms: described at pattern level only (no figures, surface names or internal systems). */
-export const platformsLead = `Four times, that became a shared platform:`;
-
-export interface Platform {
-  name: string;
-  adoption: string;
-}
-
-export const platforms: Platform[] = [
-  { name: "Real-time impression demotion", adoption: "adopted by other Play surfaces" },
-  { name: "Search quality and safety guardrails", adoption: "used across a major Play surface" },
-  { name: "Experiment-analysis tooling", adoption: "the standard analysis for a new Play surface" },
-  { name: "Language-profile targeting", adoption: "in the standard playbook for global merchandising campaigns" },
-];
-
-/** Public launches, linked to the press coverage. */
-export const pressLead = `Launches I worked on that made the press: Play Store <a href="https://tech.yahoo.com/general/articles/google-play-stores-trending-searches-223006856.html" target="_blank" rel="noopener noreferrer">Trending Searches</a> (which I led), <a href="https://www.androidpolice.com/play-store-search-bar-gone/" target="_blank" rel="noopener noreferrer">Search Home</a>, and <a href="https://techcrunch.com/2020/08/31/google-launches-google-kids-space-a-kids-mode-feature-for-android-initially-on-lenovo-tablets/" target="_blank" rel="noopener noreferrer">Google Kids Space</a>.`;
+export const bioIntro = `Hello! I'm a Senior Software Engineer at <a href="https://google.com">Google</a>, working on the <a href="https://play.google.com/store/games">Google Play Store Personalization</a> team where I help build and scale the recommender systems that connect billions of Android users with their next favorite app or game.`;
 
 export const journeyLead = `The road here was a bit winding:`;
 
