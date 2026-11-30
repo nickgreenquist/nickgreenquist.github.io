@@ -1,5 +1,5 @@
 ---
-title: "Recommender System with Rapid Miner"
+title: "Recommender System with RapidMiner"
 description: "A step-by-step guide to prototyping a user-kNN collaborative filtering book recommender in RapidMiner."
 date: "2018-03-02"
 slug: "recommender-system-rapid-miner"

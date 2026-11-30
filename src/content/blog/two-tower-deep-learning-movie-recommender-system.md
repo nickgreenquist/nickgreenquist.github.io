@@ -1,5 +1,5 @@
 ---
-title: "Building a Two-Tower Deep Learning Movie Recommender System in Pytorch (from scratch)"
+title: "Building a Two-Tower Deep Learning Movie Recommender System in PyTorch (from scratch)"
 description: "Building a two-tower deep learning movie recommender system from scratch in PyTorch, end to end."
 date: "2024-02-04"
 slug: "two-tower-deep-learning-movie-recommender-system"
