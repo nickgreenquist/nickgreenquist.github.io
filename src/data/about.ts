@@ -51,7 +51,7 @@ export const journey: JourneyStep[] = [
     blurb: `BS in Game Design &amp; Development, CS minor. Wrestled four years for the <a href="https://ritathletics.com/sports/wrestling" target="_blank" rel="noopener noreferrer">NCAA D3 program</a> where I was team captain and a 3× Academic All-American.`,
   },
   {
-    years: "Six summers",
+    years: "2010 – 2015",
     logo: slorLogo,
     logoWidth: "w-[82%]",
     href: "https://www.springlakeboro.org/",
