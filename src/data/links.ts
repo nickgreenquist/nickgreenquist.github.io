@@ -62,12 +62,12 @@ export const links: SiteLink[] = [
     label: 'Education',
     description: "Every course I've taken.",
   },
-  {
-    href: '/Resume.pdf',
-    label: 'Resume',
-    description: 'PDF (kept current).',
-    external: true,
-  },
+  // {
+  //   href: '/Resume.pdf',
+  //   label: 'Resume',
+  //   description: 'PDF (kept current).',
+  //   external: true,
+  // },
   {
     href: 'https://www.goodreads.com/user/show/26809953-nick-greenquist',
     label: 'Reading',
@@ -115,7 +115,7 @@ export const menuSectionLinks: SiteLink[] = [
 ];
 
 export const menuBottomLinks: SiteLink[] = [
-  pick('Resume'),
+  // pick('Resume'),
   pick('GitHub'),
   pick('LinkedIn'),
   instagram,
