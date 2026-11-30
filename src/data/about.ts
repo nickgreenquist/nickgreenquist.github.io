@@ -33,7 +33,7 @@ export const journey: JourneyStep[] = [
     logo: nyuLogo,
     href: "https://www.nyu.edu/",
     title: "New York University, Courant (MS)",
-    blurb: `MS in Computer Science focused on Machine Learning and AI: where recommender systems hooked me and I published my <a href="#publications">first research</a>.`,
+    blurb: `MS in Computer Science focused on Machine Learning and AI. Got hooked on recommender systems here and published my <a href="#publications">first papers</a>.`,
   },
   {
     years: "2015 – 2018",
