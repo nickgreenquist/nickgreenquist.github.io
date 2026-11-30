@@ -34,7 +34,7 @@ export const links: SiteLink[] = [
   {
     href: '/#projects',
     label: 'Projects',
-    description: 'MissingNo.Zero and recommender systems.',
+    description: 'Reinforcement learning and recommender systems.',
   },
   {
     href: 'https://scholar.google.com/citations?user=28QAvAcAAAAJ&hl=en',
