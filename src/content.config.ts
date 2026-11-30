@@ -19,6 +19,9 @@ const blog = defineCollection({
     // When set, homepage/blog-index/RSS entries link straight to this external
     // writeup (e.g. a GitHub README) while keeping the permalink alive as a stub.
     externalUrl: z.string().url().optional(),
+    // Keeps the permalink built (so inbound links never 404) while hiding the
+    // entry from homepage Featured Posts, /blog, and RSS.
+    unlisted: z.boolean().optional(),
   }),
 });
 

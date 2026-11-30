@@ -17,7 +17,9 @@ import { movie, book, steam, amazon, missingno } from '../data/projects';
 
 // Featured posts: those with a `pinned` number in frontmatter, ordered by it
 // (lower first). Falls back to the latest 3 if nothing is pinned yet.
-const allPosts = (await getCollection('blog')).sort(byNewest);
+const allPosts = (await getCollection('blog'))
+  .filter((post) => !post.data.unlisted)
+  .sort(byNewest);
 const pinned = allPosts
   .filter((post) => post.data.pinned != null)
   .sort((a, b) => a.data.pinned! - b.data.pinned!);

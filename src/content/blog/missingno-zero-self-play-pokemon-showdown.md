@@ -4,9 +4,9 @@ description: "MissingNo.Zero, trained by self-play reinforcement learning, reach
 date: "2026-11-02"
 slug: "missingno-zero-self-play-pokemon-showdown"
 category: projects
-pinned: 1
 image: "/blog/assets/MissingNoZero/board_gen6.png"
 externalUrl: "https://github.com/nickgreenquist/missingno-zero"
+unlisted: true
 ---
 
 <div class="not-prose" style="text-align: center; margin: 0 0 1.5rem;">
