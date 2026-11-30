@@ -10,8 +10,6 @@ export const subhead = "Senior Software Engineer @ Google · Machine Learning ·
 
 export const bioIntro = `Hello! I'm a Senior Software Engineer at <a href="https://google.com">Google</a>, working on the <a href="https://play.google.com/store/games">Google Play Store Personalization</a> team where I help build and scale the recommender systems that connect billions of Android users with their next favorite app or game.`;
 
-export const journeyLead = `The road here was a bit winding:`;
-
 export interface JourneyStep {
   years: string;
   title: string;
@@ -26,25 +24,11 @@ export interface JourneyStep {
 
 export const journey: JourneyStep[] = [
   {
-    years: "Six summers",
-    logo: slorLogo,
-    logoWidth: "w-[82%]",
-    href: "https://www.springlakeboro.org/",
-    title: "Ocean Lifeguard, Spring Lake, NJ",
-    blurb: `My Baywatch career: six summers guarding the Jersey Shore with <a href="https://www.instagram.com/springlakeoceanrescue/" target="_blank" rel="noopener noreferrer">Spring Lake Ocean Rescue</a>.`,
-  },
-  {
-    years: "2012 – 2017",
-    logo: ritLogo,
-    href: "https://www.rit.edu/",
-    title: "Rochester Institute of Technology (BS)",
-    blurb: `BS in Game Design &amp; Development, CS minor. Wrestled four years for the <a href="https://ritathletics.com/sports/wrestling" target="_blank" rel="noopener noreferrer">NCAA D3 program</a> where I was team captain and a 3× Academic All-American.`,
-  },
-  {
-    years: "2015 – 2018",
-    icon: "💻",
-    title: "Four SWE Internships",
-    blurb: `Frontend, backend, and data engineering at <a href="http://ehealthtechnologies.com" target="_blank" rel="noopener noreferrer">eHealth Technologies</a>, <a href="http://geekhive.com/" target="_blank" rel="noopener noreferrer">GeekHive</a>, <a href="https://www.enigma.com/" target="_blank" rel="noopener noreferrer">Enigma</a>, and <a href="https://www.bluecore.com/" target="_blank" rel="noopener noreferrer">Bluecore</a>.`,
+    years: "2019 – now",
+    logo: googleLogo,
+    href: "https://www.google.com/",
+    title: "Google",
+    blurb: `Joined the <a href="https://play.google.com/store/games" target="_blank" rel="noopener noreferrer">Google Play Personalization</a> team out of grad school; now a Senior SWE building Play Store recommendation systems for billions of users.`,
   },
   {
     years: "2017 – 2019",
@@ -54,16 +38,24 @@ export const journey: JourneyStep[] = [
     blurb: `MS in Computer Science focused on Machine Learning and AI: where recommender systems hooked me and I published my <a href="#publications">first research</a>.`,
   },
   {
-    years: "2019 – now",
-    logo: googleLogo,
-    href: "https://www.google.com/",
-    title: "Google",
-    blurb: `Joined the <a href="https://play.google.com/store/games" target="_blank" rel="noopener noreferrer">Google Play Personalization</a> team out of grad school; now a Senior SWE building Play Store recommendation systems for billions of users.`,
+    years: "2015 – 2018",
+    icon: "💻",
+    title: "Four SWE Internships",
+    blurb: `Frontend, backend, and data engineering at <a href="http://ehealthtechnologies.com" target="_blank" rel="noopener noreferrer">eHealth Technologies</a>, <a href="http://geekhive.com/" target="_blank" rel="noopener noreferrer">GeekHive</a>, <a href="https://www.enigma.com/" target="_blank" rel="noopener noreferrer">Enigma</a>, and <a href="https://www.bluecore.com/" target="_blank" rel="noopener noreferrer">Bluecore</a>.`,
   },
   {
-    years: "2025 – forever",
-    icon: "👶",
-    title: "Dad",
-    blurb: `The newest and most important title and role. Everything else I'm into lives further down this page, in <a href="#away-from-the-keyboard">Away from the Keyboard</a>.`,
+    years: "2012 – 2017",
+    logo: ritLogo,
+    href: "https://www.rit.edu/",
+    title: "Rochester Institute of Technology (BS)",
+    blurb: `BS in Game Design &amp; Development, CS minor. Wrestled four years for the <a href="https://ritathletics.com/sports/wrestling" target="_blank" rel="noopener noreferrer">NCAA D3 program</a> where I was team captain and a 3× Academic All-American.`,
+  },
+  {
+    years: "Six summers",
+    logo: slorLogo,
+    logoWidth: "w-[82%]",
+    href: "https://www.springlakeboro.org/",
+    title: "Ocean Lifeguard, Spring Lake, NJ",
+    blurb: `My Baywatch career: six summers guarding the Jersey Shore with <a href="https://www.instagram.com/springlakeoceanrescue/" target="_blank" rel="noopener noreferrer">Spring Lake Ocean Rescue</a>.`,
   },
 ];

@@ -7,7 +7,7 @@ import ProjectCard from '../components/ProjectCard.astro';
 import PokeBall from '../components/PokeBall.astro';
 import JourneyTimeline from '../components/JourneyTimeline.astro';
 import PhotoGrid from '../components/PhotoGrid.astro';
-import { headline, subhead, bioIntro, journeyLead, journey } from '../data/about';
+import { headline, subhead, bioIntro, journey } from '../data/about';
 import { photos, portfolioUrl } from '../data/photography';
 import { gatewayLinks } from '../data/links';
 import { postHref, isExternalPost, formatDate, byNewest, categoryLabel } from '../utils/blog';
@@ -48,9 +48,8 @@ const featuredPosts = pinned.length > 0 ? pinned : allPosts.slice(0, 3);
     </section>
 
     <!-- About -->
-    <section data-reveal class="mt-10 space-y-4 text-neutral-700 leading-relaxed">
+    <section data-reveal class="mt-10 space-y-6 text-neutral-700 leading-relaxed">
       <p set:html={bioIntro} class="[&_a]:underline [&_a]:decoration-neutral-400 [&_a]:underline-offset-2 [&_a:hover]:text-neutral-950 [&_a:hover]:decoration-neutral-900"></p>
-      <p>{journeyLead}</p>
       <div class="py-2">
         <JourneyTimeline steps={journey} />
       </div>

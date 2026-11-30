@@ -6,12 +6,11 @@ interface Props {
 }
 
 const { steps } = Astro.props;
-const last = steps.length - 1;
 ---
 
 <ol class="relative space-y-8">
   <span
-    class="absolute left-8 top-4 bottom-4 w-0.5 -ml-px bg-gradient-to-b from-neutral-200 via-neutral-300 to-neutral-900"
+    class="absolute left-8 top-4 bottom-4 w-0.5 -ml-px bg-gradient-to-b from-neutral-900 via-neutral-300 to-neutral-200"
     aria-hidden="true"></span>
   {steps.map((step, i) => {
     const NodeTag = step.href ? 'a' : 'span';
@@ -28,7 +27,7 @@ const last = steps.length - 1;
           // BOTH themes. Colors are literal hex (not neutral-* utilities) so they
           // don't theme-flip; overflow-hidden clips each logo to the circle.
           'z-10 flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-full border bg-[#fff] shadow-sm transition-all group-hover:scale-110 group-hover:border-[#171717]',
-          i === last ? 'border-[#171717] ring-4 ring-[#171717]/10' : 'border-[#e5e5e5]',
+          i === 0 ? 'border-[#171717] ring-4 ring-[#171717]/10' : 'border-[#e5e5e5]',
         ]}
       >
         {step.logo ? (
