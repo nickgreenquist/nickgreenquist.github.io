@@ -108,9 +108,6 @@ const featuredPosts = pinned.length > 0 ? pinned : allPosts.slice(0, 3);
                   {external ? '↗' : '→'}
                 </span>
               </div>
-              {post.data.description && (
-                <p class="mt-1 text-sm text-neutral-600">{post.data.description}</p>
-              )}
             </a>
           );
         })}

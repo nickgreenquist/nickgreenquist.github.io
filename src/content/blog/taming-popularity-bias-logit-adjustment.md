@@ -5,7 +5,7 @@ date: "2026-06-14"
 slug: "taming-popularity-bias-logit-adjustment"
 category: projects
 image: "/blog/assets/PopularityBias/ww2_poster_board.png"
-pinned: 3
+pinned: 1
 ---
 
 *My recommender kept recommending the same blockbusters to everyone. This is how I got it to recommend niche films that actually fit each user's taste.*
