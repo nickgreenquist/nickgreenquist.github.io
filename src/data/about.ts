@@ -8,8 +8,6 @@ export const headline = "Nick Greenquist";
 
 export const subhead = "Senior Software Engineer @ Google · Machine Learning · Recommender Systems";
 
-export const bioIntro = `Hello! I'm a Senior Software Engineer at <a href="https://google.com">Google</a>, working on the <a href="https://play.google.com/store/games">Google Play Store Personalization</a> team where I help build and scale the recommender systems that connect billions of Android users with their next favorite app or game.`;
-
 export interface JourneyStep {
   years: string;
   title: string;
