@@ -107,10 +107,10 @@ export const menuSectionLinks: SiteLink[] = [
   pick('Projects'),
   pick('Blog'),
   pick('Publications'),
+  pick('Education'),
   pick('Photography'),
   pick('Travel Map'),
   pick('Wrestling'),
-  pick('Education'),
   goodreads,
 ];
 
