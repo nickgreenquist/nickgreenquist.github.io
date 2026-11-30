@@ -210,7 +210,7 @@ const featuredPosts = pinned.length > 0 ? pinned : allPosts.slice(0, 3);
     <!-- Gateway grid -->
     <section data-reveal class="mt-12">
       <h2 class="text-lg font-semibold uppercase tracking-wider text-neutral-500 mb-4">Links</h2>
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
         {
           gatewayLinks.map((link) => (
             <GatewayCard
@@ -218,6 +218,7 @@ const featuredPosts = pinned.length > 0 ? pinned : allPosts.slice(0, 3);
               label={link.label}
               description={link.description}
               external={link.external}
+              compact
             />
           ))
         }
