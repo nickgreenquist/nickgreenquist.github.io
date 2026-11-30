@@ -59,13 +59,14 @@ const featuredPosts = pinned.length > 0 ? pinned : allPosts.slice(0, 3);
     <section data-reveal id="projects" class="mt-10 scroll-mt-20">
       <h2 class="text-lg font-semibold uppercase tracking-wider text-neutral-500 mb-4">At the Keyboard</h2>
 
-      <h3 class="text-sm font-semibold uppercase tracking-wider text-neutral-500 mb-3">Reinforcement Learning</h3>
+      <h3 class="text-sm font-semibold uppercase tracking-wider text-neutral-500 mb-1">Reinforcement Learning</h3>
+      <p class="text-neutral-500 mb-4">Actively building self-play RL agents for games.</p>
       <ProjectCard label={missingno.shortLabel} description={missingno.arch} href={missingno.codeHref} codeHref={missingno.codeHref}>
         <PokeBall slot="icon" class="h-[1.1em] w-[1.1em]" />
       </ProjectCard>
 
       <h3 class="mt-8 text-sm font-semibold uppercase tracking-wider text-neutral-500 mb-1">Recommender Systems</h3>
-      <p class="text-neutral-500 mb-3">Recommender systems built in PyTorch with interactive Streamlit demos.</p>
+      <p class="text-neutral-500 mb-3">Built in PyTorch with interactive Streamlit demos.</p>
       <p class="mb-4 rounded-md border border-neutral-200 border-l-4 border-l-neutral-400 bg-neutral-50 px-3.5 py-2.5 text-sm text-neutral-600">
         <span class="font-semibold">Note:</span> Streamlit apps sleep when idle, so just click to wake.
       </p>
