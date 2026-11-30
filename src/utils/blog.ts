@@ -11,6 +11,15 @@ export function postPath(post: Post): string {
   return `/blog/${post.data.category}/${y}/${m}/${d}/${post.data.slug}/`;
 }
 
+/** Destination URL for post cards/lists: external writeup when set, else local permalink. */
+export function postHref(post: Post): string {
+  return post.data.externalUrl ?? postPath(post);
+}
+
+export function isExternalPost(post: Post): boolean {
+  return Boolean(post.data.externalUrl);
+}
+
 const MONTHS = [
   'January', 'February', 'March', 'April', 'May', 'June',
   'July', 'August', 'September', 'October', 'November', 'December',

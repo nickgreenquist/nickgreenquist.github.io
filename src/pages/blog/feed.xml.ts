@@ -16,7 +16,7 @@ export async function GET(_context: APIContext) {
       description: post.data.description ?? '',
       // Midday UTC keeps the calendar date stable regardless of reader timezone.
       pubDate: new Date(`${post.data.date}T12:00:00Z`),
-      link: `${SITE}${postPath(post)}`,
+      link: post.data.externalUrl ?? `${SITE}${postPath(post)}`,
     })),
   });
 }

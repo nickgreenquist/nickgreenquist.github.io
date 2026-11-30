@@ -1,7 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
-import { postPath, formatDate, byNewest, categoryLabel } from '../../utils/blog';
+import { postHref, isExternalPost, formatDate, byNewest, categoryLabel } from '../../utils/blog';
 
 const posts = (await getCollection('blog')).sort(byNewest);
 
@@ -55,24 +55,32 @@ const filters = [
     </div>
 
     <ul class="mt-10 divide-y divide-neutral-200">
-      {posts.map((post) => (
-        <li class="post py-6 first:pt-0" data-category={post.data.category}>
-          <div class="flex items-center gap-3 text-sm text-neutral-500">
-            <time datetime={post.data.date}>{formatDate(post.data.date)}</time>
-            <span class="inline-block rounded-full bg-neutral-100 px-2.5 py-0.5 text-xs font-medium text-neutral-600">
-              {categoryLabel(post.data.category)}
-            </span>
-          </div>
-          <h2 class="mt-1.5 text-xl font-semibold tracking-tight">
-            <a href={postPath(post)} class="text-neutral-900 hover:text-neutral-600 transition-colors">
-              {post.data.title}
-            </a>
-          </h2>
-          {post.data.description && (
-            <p class="mt-1 text-neutral-600 leading-relaxed">{post.data.description}</p>
-          )}
-        </li>
-      ))}
+      {posts.map((post) => {
+        const external = isExternalPost(post);
+        return (
+          <li class="post py-6 first:pt-0" data-category={post.data.category}>
+            <div class="flex items-center gap-3 text-sm text-neutral-500">
+              <time datetime={post.data.date}>{formatDate(post.data.date)}</time>
+              <span class="inline-block rounded-full bg-neutral-100 px-2.5 py-0.5 text-xs font-medium text-neutral-600">
+                {categoryLabel(post.data.category)}
+              </span>
+            </div>
+            <h2 class="mt-1.5 text-xl font-semibold tracking-tight">
+              <a
+                href={postHref(post)}
+                target={external ? '_blank' : undefined}
+                rel={external ? 'noopener noreferrer' : undefined}
+                class="text-neutral-900 hover:text-neutral-600 transition-colors"
+              >
+                {post.data.title}{external && <span class="ml-1 text-neutral-400">↗</span>}
+              </a>
+            </h2>
+            {post.data.description && (
+              <p class="mt-1 text-neutral-600 leading-relaxed">{post.data.description}</p>
+            )}
+          </li>
+        );
+      })}
     </ul>
   </main>
 </Layout>

@@ -10,7 +10,7 @@ import PhotoGrid from '../components/PhotoGrid.astro';
 import { headline, subhead, bioIntro, journeyLead, journey } from '../data/about';
 import { photos, portfolioUrl } from '../data/photography';
 import { gatewayLinks } from '../data/links';
-import { postPath, formatDate, byNewest, categoryLabel } from '../utils/blog';
+import { postHref, isExternalPost, formatDate, byNewest, categoryLabel } from '../utils/blog';
 import mePhoto from '../assets/me.jpg';
 
 import { movie, book, steam, amazon, missingno } from '../data/projects';
@@ -22,7 +22,6 @@ const pinned = allPosts
   .filter((post) => post.data.pinned != null)
   .sort((a, b) => a.data.pinned! - b.data.pinned!);
 const featuredPosts = pinned.length > 0 ? pinned : allPosts.slice(0, 3);
-const missingnoPost = allPosts.find((post) => post.data.slug === missingno.postSlug);
 ---
 
 <Layout
@@ -60,7 +59,7 @@ const missingnoPost = allPosts.find((post) => post.data.slug === missingno.postS
       <h2 class="text-lg font-semibold uppercase tracking-wider text-neutral-500 mb-4">At the Keyboard</h2>
 
       <h3 class="text-sm font-semibold uppercase tracking-wider text-neutral-500 mb-3">Reinforcement Learning</h3>
-      <ProjectCard label={missingno.shortLabel} description={missingno.arch} href={missingnoPost ? postPath(missingnoPost) : missingno.codeHref} codeHref={missingno.codeHref} external={false}>
+      <ProjectCard label={missingno.shortLabel} description={missingno.arch} href={missingno.codeHref} codeHref={missingno.codeHref}>
         <PokeBall slot="icon" class="h-[1.1em] w-[1.1em]" />
       </ProjectCard>
 
@@ -83,26 +82,33 @@ const missingnoPost = allPosts.find((post) => post.data.slug === missingno.postS
         </a>
       </div>
       <div class="grid grid-cols-1 gap-3">
-        {featuredPosts.map((post) => (
-          <a
-            href={postPath(post)}
-            class="group block rounded-lg border border-neutral-200 bg-white p-5 transition-all duration-200 ease-spring hover:border-neutral-900 hover:shadow-lg motion-safe:hover:-translate-y-1"
-          >
-            <div class="flex items-center gap-3 text-sm text-neutral-500">
-              <time datetime={post.data.date}>{formatDate(post.data.date)}</time>
-              <span class="inline-block rounded-full bg-neutral-100 px-2.5 py-0.5 text-xs font-medium text-neutral-600">
-                {categoryLabel(post.data.category)}
-              </span>
-            </div>
-            <div class="mt-1.5 flex items-center justify-between gap-3">
-              <h3 class="font-semibold text-neutral-900">{post.data.title}</h3>
-              <span class="flex-shrink-0 text-neutral-400 transition-all group-hover:translate-x-0.5 group-hover:text-neutral-900">→</span>
-            </div>
-            {post.data.description && (
-              <p class="mt-1 text-sm text-neutral-600">{post.data.description}</p>
-            )}
-          </a>
-        ))}
+        {featuredPosts.map((post) => {
+          const external = isExternalPost(post);
+          return (
+            <a
+              href={postHref(post)}
+              target={external ? '_blank' : undefined}
+              rel={external ? 'noopener noreferrer' : undefined}
+              class="group block rounded-lg border border-neutral-200 bg-white p-5 transition-all duration-200 ease-spring hover:border-neutral-900 hover:shadow-lg motion-safe:hover:-translate-y-1"
+            >
+              <div class="flex items-center gap-3 text-sm text-neutral-500">
+                <time datetime={post.data.date}>{formatDate(post.data.date)}</time>
+                <span class="inline-block rounded-full bg-neutral-100 px-2.5 py-0.5 text-xs font-medium text-neutral-600">
+                  {categoryLabel(post.data.category)}
+                </span>
+              </div>
+              <div class="mt-1.5 flex items-center justify-between gap-3">
+                <h3 class="font-semibold text-neutral-900">{post.data.title}</h3>
+                <span class="flex-shrink-0 text-neutral-400 transition-all group-hover:translate-x-0.5 group-hover:text-neutral-900">
+                  {external ? '↗' : '→'}
+                </span>
+              </div>
+              {post.data.description && (
+                <p class="mt-1 text-sm text-neutral-600">{post.data.description}</p>
+              )}
+            </a>
+          );
+        })}
       </div>
     </section>
 

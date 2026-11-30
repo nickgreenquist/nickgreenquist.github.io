@@ -39,11 +39,9 @@ export const amazon: Project = {
   codeHref: 'https://github.com/nickgreenquist/Amazon-Video-Game-Recommender-System-PyTorch-Transformer-Model',
 };
 
-// MissingNo.Zero has no live demo; its write-up is the blog post, resolved
-// from this slug on the home page so the URL can't drift.
+// MissingNo.Zero's full write-up lives in its GitHub README (single source of truth).
 export const missingno = {
   shortLabel: 'MissingNo.Zero',
   arch: 'Self-play RL agent for Pokémon Showdown. Hit #1 on the random-battle ladder in six generations.',
-  postSlug: 'missingno-zero-self-play-pokemon-showdown',
   codeHref: 'https://github.com/nickgreenquist/missingno-zero',
 };

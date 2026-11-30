@@ -16,6 +16,9 @@ const blog = defineCollection({
     // Pinned posts replace the default "latest 3" there; the blog index stays
     // purely chronological.
     pinned: z.number().optional(),
+    // When set, homepage/blog-index/RSS entries link straight to this external
+    // writeup (e.g. a GitHub README) while keeping the permalink alive as a stub.
+    externalUrl: z.string().url().optional(),
   }),
 });
 
