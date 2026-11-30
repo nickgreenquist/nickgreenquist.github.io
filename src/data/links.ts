@@ -55,7 +55,7 @@ export const links: SiteLink[] = [
   {
     href: '/wrestling',
     label: 'Wrestling',
-    description: 'What it took and what it gave back.',
+    description: 'How wrestling shaped me.',
   },
   {
     href: '/education',
@@ -71,7 +71,7 @@ export const links: SiteLink[] = [
   {
     href: 'https://www.goodreads.com/user/show/26809953-nick-greenquist',
     label: 'Reading',
-    description: 'My full reading history on Goodreads',
+    description: 'My full reading history on Goodreads.',
     external: true,
   },
   {
