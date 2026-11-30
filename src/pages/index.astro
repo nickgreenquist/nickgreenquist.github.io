@@ -66,7 +66,10 @@ const featuredPosts = pinned.length > 0 ? pinned : allPosts.slice(0, 3);
       </ProjectCard>
 
       <h3 class="mt-8 text-sm font-semibold uppercase tracking-wider text-neutral-500 mb-1">Recommender Systems</h3>
-      <p class="text-neutral-500 mb-4">Recommender systems built in PyTorch with interactive Streamlit demos (apps sleep when idle, so just click to wake).</p>
+      <p class="text-neutral-500 mb-3">Recommender systems built in PyTorch with interactive Streamlit demos.</p>
+      <p class="mb-4 rounded-md border border-neutral-200 border-l-4 border-l-neutral-400 bg-neutral-50 px-3.5 py-2.5 text-sm text-neutral-600">
+        <span class="font-semibold">Note:</span> Streamlit apps sleep when idle, so just click to wake.
+      </p>
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
         {[movie, book, steam, amazon].map((r) => (
           <ProjectCard emoji={r.emoji} label={r.shortLabel} description={r.arch} href={r.demoHref} codeHref={r.codeHref} />
