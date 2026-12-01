@@ -7,7 +7,7 @@ category: projects
 image: "/blog/assets/MultiPoolUserTower/fig1_pooling_mrr.png"
 ---
 
-*The standard way to build the user side of a two-tower retrieval model (going back to YouTube's DNN recommender, [Covington et al., 2016](https://research.google/pubs/deep-neural-networks-for-youtube-recommendations/)) is to pool the user's interaction history into a single vector. That buries what might be the most predictive signal you have: the last item the user interacted with.*
+*The standard way to build the user side of a two-tower retrieval model (going back to YouTube's DNN recommender, [Covington et al., 2016](https://research.google/pubs/deep-neural-networks-for-youtube-recommendations/)) is to pool the user's whole interaction history into a single vector. The downside is that it can bury the strongest signal you have: the last item the user interacted with.*
 
 ## TL;DR
 
@@ -17,7 +17,7 @@ I trained twelve versions of the user tower in my two-tower movie recommender, a
 - Ratings: the liked / disliked / rating-weighted pools (the reason for the production four-pool tower) add nothing over a plain sum pool. The rating-weighted pool alone is the worst of the twelve.
 - Going one movie further back barely helps, which is basically why the field moved from pooling to sequential models and Transformers (FMC → FPMC → SASRec).
 
-![Whole-corpus MRR for all 12 user-pooling arms, sorted and colour-coded by pool family](/blog/assets/MultiPoolUserTower/fig1_pooling_mrr.png)
+![Whole-corpus MRR for all 12 user-pooling arms, sorted and color-coded by pool family](/blog/assets/MultiPoolUserTower/fig1_pooling_mrr.png)
 
 *All twelve user towers. Adding the last-watched movie (orange) is worth +22% MRR, while the rating-based pools (blue) sit right on the full-history baseline.*
 
@@ -29,7 +29,7 @@ A two-tower model scores a (user, item) pair with the dot product of two embeddi
 
 ![Pooling an arbitrary-length watch history into one fixed user vector](/blog/assets/MultiPoolUserTower/fig2_pooling_schematic.png)
 
-The pooling op matters less than you'd think (sum and mean came out about even here). The more interesting question is which history you pool. Instead of one bag of movies, you can split it into sub-histories:
+The pooling op itself didn't matter much (sum and mean came out about even here). What actually mattered was *which* parts of the history you pool. Instead of throwing everything into one bag of movies, you can split it into sub-histories:
 
 - By rating sign: separate pools for liked and disliked movies
 - By rating magnitude: weight each movie by how far its rating was above or below the user's average
@@ -55,8 +55,8 @@ Each model (or 'arm') turns on a different set of pools. Every active pool adds 
 | 4 | Weighted only | `weighted` | 32 | can one rating-weighted pool carry it alone? |
 | 5 | 4-pool | `full, liked, disliked, weighted` | 128 | the full rating partition (= the production pooling block) |
 | 6 | 4-pool + last-liked | `… , last_liked` | 160 | add immediate liked-session context on the 4-pool |
-| 7 | history + last-liked | `full, last_liked` | 64 | the minimal recency×valence test |
-| 8 | history + weighted | `full, weighted` | 64 | valence-weighting as an overlay on a dense pool |
+| 7 | history + last-liked | `full, last_liked` | 64 | minimal recency + rating test |
+| 8 | history + weighted | `full, weighted` | 64 | rating-weighting added on top of the full pool |
 | 9 | last-liked only | `last_liked` | 32 | the most-recent *liked* item, alone |
 | 10 | last-watched only | `last_watched` | 32 | the most-recent item (any rating), alone (*first-order Markov*) |
 | 11 | history + last-watched | `full, last_watched` | 64 | recency channel on plain history (*FPMC*) |
@@ -106,28 +106,28 @@ Does any of this help more on popular movies or on the long tail? Here's MRR spl
 
 ## What the numbers say
 
-- Recency matters, but only one movie deep. Adding the last watch (arm 11) beats the plain pool by +22%. Putting the 2nd-to-last on top (arm 12) doesn't add anything past noise, so the signal is first-order.
-- One recent movie is about as good as the whole summed history. `last_watched` alone (arm 10) is within 3% of the full pool (arm 1). That shows how lossy the sum is: ~50 movies collapsed into one point, with no identity and no order.
-- Recency beats ratings. `last_watched` beats `last_liked` on every tier. Filtering on "did they like it?" drops the movie they watched right before, which is the most predictive one there is.
-- The rating pools add nothing. The liked/disliked/weighted splits (arms 2/3/5/8) all sit on the plain pool, and weighted-only (arm 4, 0.0708) is the worst arm, since the debiasing starves the gradient.
-- Head and tail have different winners. The recency arms win on popular movies (arm 12 is best on every head tier), but on the tail `last_watched` alone (arm 10) wins, because it doesn't have the `full` pool's popularity bias.
+- Recency matters, mostly just one movie deep. Adding the last watched movie (arm 11) beats the plain pool by +22%. Adding the 2nd-to-last on top (arm 12) barely moves things past noise, so most of the signal is first-order.
+- One recent movie is almost as good as the entire summed history. `last_watched` alone (arm 10) is within 3% of the full pool (arm 1), which shows how much information gets lost when you collapse ~50 movies into one vector.
+- Recency beats ratings. `last_watched` beats `last_liked` on every tier. Filtering on "did they like it?" throws away the movie they just watched, which turns out to be the most predictive one.
+- The rating pools didn't add anything. The liked/disliked/weighted splits (arms 2/3/5/8) all sit right on the plain pool, and weighted-only (arm 4, 0.0708) is the worst arm since the debiasing starves the gradient.
+- Popular and long-tail movies have different winners. The recency arms win on popular movies (arm 12 is best on every head tier), while on the tail `last_watched` alone (arm 10) wins because it doesn't carry the `full` pool's popularity bias.
 
 ## Caveats
 
-- The eval probably overstates recency. The task is predicting a user's next movie, and the winning models get to see the one they just watched. On MovieLens, back-to-back ratings often come from the same sitting, so the last watch is an unusually strong hint. Some of the +22% is just that.
-- This is specific to the dataset. Recency dominates on MovieLens, where watching is sequential and tied to sessions. On a different problem (different catalog, weaker sessions, longer gaps between events) the last item might matter a lot less and ratings might matter more. I'd treat "recency matters most" as something to re-test, not a rule.
+- The eval probably overstates recency. The task is predicting a user's next movie, and the winning models get to see the exact movie they just watched. On MovieLens, back-to-back ratings often come from the same sitting, so the last watch is an unusually strong hint. Some of that +22% is just that.
+- This is also specific to the dataset. Recency dominates on MovieLens, where watching is sequential and tied to sessions. On a different problem (different catalog, weaker sessions, longer gaps between events), the last item might matter a lot less and ratings might matter more. I'd re-test this on your own data rather than treating it as a universal rule.
 
 ## Takeaway
 
-If you're folding a user's history into one vector for two-tower retrieval, recency may well matter more than ratings. It did here.
+If you're pooling a user's history into one vector for two-tower retrieval, recency might matter a lot more than ratings. It definitely did here.
 
-None of this is new, and the arms here happen to retrace the FMC → FPMC → SASRec line of sequential recommendation:
+None of this is new, and the arms here basically retrace the FMC → FPMC → SASRec progression in sequential recommendation:
 
 - `last_watched` alone (arm 10) is a first-order Markov chain (FMC).
 - Adding it to the full pool (arm 11) gives you FPMC (Factorizing Personalized Markov Chains): a personalized history pool plus a last-item transition term.
-- Arm 12 adds a hand-built second-order term, and it barely moves anything.
+- Arm 12 adds a hand-built second-order term, and it barely moves the needle.
 
-So hand-coding recency runs out by the second item. That's the argument for a model that learns it instead with self-attention over the sequence: SASRec (a Transformer that weights which past items matter).
+Hand-coding recency mostly runs out by the second item, which is the main reason people moved toward models that learn which past items matter with self-attention over the sequence (like SASRec).
 
 ---
 

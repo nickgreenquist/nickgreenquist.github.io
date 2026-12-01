@@ -64,7 +64,7 @@ The idea was simple: any card counts. Price and set didn't matter.
 
 ## Problem 1: there's no list you can just copy
 
-You'd think a plain list of all 1,025 Pokémon in order would be a solved problem. It isn't. Bulbapedia comes close, but there's no way to copy or export it down to just the names in order, and its tables fold in regional variants and alternate forms. I wanted the 1,025 and nothing else.
+You'd think it would be easy to find a plain list of all 1,025 Pokémon in order, but it actually wasn't. Bulbapedia comes close, except there's no clean way to copy or export just the names in order, and its tables mix in regional variants and alternate forms. I wanted the 1,025 and nothing else.
 
 Claude Code scraped and stripped the extra forms back out and created [one CSV](https://github.com/nickgreenquist/Pokemon-TCG-Binder-Tracker/blob/main/pokedex.csv) (one row for every Pokémon from 1 to 1,025).
 
@@ -113,7 +113,7 @@ So I gave up and went manual:
 
 ## Problem 3: the layout (the big one)
 
-The binder is 84 pages, 16 pockets each: 1,344 slots. If you put one card in the wrong pocket at #200 and every card after it has to shift down a slot, by hand. I had to do that twice. I wasn't doing it again, so I turned to Claude Code.
+The binder is 84 pages, 16 pockets each: 1,344 slots. Put one card in the wrong pocket at #200 and every card after it has to shift down a slot, by hand. I had to do that twice. I wasn't doing it again, so I turned to Claude Code.
 
 Claude Code took my binder's dimensions and the spreadsheet and computed the entire layout up front: every Pokémon's page, row, and column before a single card went in. Knowing that Pikachu is page 2, row 1, column 1 means cards can be loaded in any order, and nothing ever shifts.
 
@@ -125,13 +125,13 @@ The two layout rules were baked into the same pass, so the page breaks and energ
       <img src="/blog/assets/PokedexBinder/binder_layout_html_example.webp"
            alt="The layout tool showing binder page 69: Gen 9 Paldea, eleven Pokemon from #1015 Munkidori to #1025 Pecharunt, with five slots marked spare."
            loading="lazy" decoding="async" width="1480" height="792">
-      <p class="page-pair-label">The plan: page 69 computed before a single card was placed: Gen 9, #1015–1025, five slots spare.</p>
+      <p class="page-pair-label">The plan for page 69, computed before I put any cards in (Gen 9, #1015–1025, with five spare slots).</p>
     </div>
     <div class="page-pair-item page-pair-real">
       <img src="/blog/assets/PokedexBinder/postit_note_example.webp"
            alt="The same binder page 69 filled with cards, a yellow post-it note marked 69 stuck to the page, and five empty pockets at the bottom."
            loading="lazy" decoding="async" width="1100" height="1456">
-      <p class="page-pair-label">The result: same eleven cards, same order, five pockets still empty. The post-it carries the page number.</p>
+      <p class="page-pair-label">The finished page: same eleven cards in the same order, with the same five empty pockets and a post-it for the page number.</p>
     </div>
   </div>
 </figure>
@@ -142,15 +142,15 @@ The two layout rules were baked into the same pass, so the page breaks and energ
 
 About a year, done casually.
 
-In total: \$500–600. SV 151 was a choice. If you stick to the cheapest-copy rule without exceptions and it's cheaper.
+In total: \$500–600. SV 151 was a choice. Stick to the cheapest-copy rule without exceptions and it's cheaper.
 
-Surprisingly, the [Ultra Beasts](https://bulbapedia.bulbagarden.net/wiki/Ultra_Beast_%28TCG%29) weren't a choice: they turn up in so few sets that even the cheapest printing has a high floor. [Nihilego](https://www.tcgplayer.com/product/149072) was the worst of them (about \$10 for the cheapest copy).
+The [Ultra Beasts](https://bulbapedia.bulbagarden.net/wiki/Ultra_Beast_%28TCG%29) were a surprise cost since they only show up in a few sets, so even the cheapest printings aren't cheap. [Nihilego](https://www.tcgplayer.com/product/149072) was the worst of them (about \$10 for the cheapest copy).
 
 ---
 
 ## Why do this at all
 
-I've wanted this binder since I was a kid. I have a son now, and that's the actual reason it finally got built: I wanted one complete, physical thing to hand him instead of a scattered collection sitting in storage boxes.
+I've wanted a binder like this since I was a kid. Having a son is what actually got me to finish it: I wanted to hand him a complete set in one binder instead of a bunch of random cards sitting in storage boxes.
 
 ---
 

@@ -10,59 +10,59 @@ image: "/blog/assets/AskTabLLM/fig1_landing.png"
 > TL;DR: I put a small LLM (Claude Haiku) in front of my two-tower movie recommender. You describe what you want in your own words, the LLM turns it into a structured query, and the recommender does the actual retrieval and ranking.
 
 ## Background
-Netflix is beta-testing a natural-language search that turns something like "something funny and upbeat" into a list of titles you can refine (type more into the same box and it narrows the results, you don't start over). Spotify's AI playlists take a sentence like "science explainers for my morning run" and give you back a queue, weighed against your listening history unless you tell it not to. In both, the LLM only turns what you typed into a query. The recommender that was already there still decides what comes back.
+Netflix is beta-testing a natural-language search where you can type something like "something funny and upbeat" and get a list of titles you can keep refining in the same box instead of starting over. Spotify's AI playlists do something similar: you type a prompt like "science explainers for my morning run" and get a queue weighed against your listening history (unless you tell it not to). In both cases, the LLM is only translating what you typed into a query, while the existing recommender still decides what actually gets returned.
 
-I wanted to try the same thing with my movie recommender.
+I wanted to try the same setup with my movie recommender.
 
 ## Why not just use an LLM?
-You could ask ChatGPT or Gemini for "movies like Rashomon" and get a good answer, but only because they've already read IMDb and Letterboxd. That makes movies an easy demo (the results are easy to check) but not a realistic one. A real recommender runs over a company's own catalog: millions of items the LLM has never seen, and way too many to fit in a context window. So here the LLM only works out what the user wants, and a retrieval model trained on the catalog does the matching.
+You could ask ChatGPT or Gemini for "movies like Rashomon" and get a pretty good answer, but only because they've already seen IMDb and Letterboxd in pretraining. That makes movies an easy demo (since it's easy to sanity-check the results), but it isn't how real recommenders work. In production, a recommender runs over a company's own catalog of millions of items that an LLM has never seen and couldn't fit in a context window anyway. So here the LLM just figures out what the user is asking for, and a retrieval model trained on the catalog does the matching.
 
-Fine-tuning an LLM on the catalog doesn't really fix this either. Generative recommenders that output item names directly can hallucinate titles that aren't in the catalog, and they cost a lot more to serve. Indeed's fine-tuned GPT-3.5 recommender took [6.7 seconds per inference](https://eugeneyan.com/writing/recsys-llm/), which was too slow to put online, so they replaced it with a lightweight classifier in production. [Spotify's own generative-retrieval research](https://research.atspotify.com/2024/10/bridging-search-and-recommendation-with-generative-retrieval) found it consistently lagged specialized baselines like SASRec and BERT4Rec. My guess is that text similarity alone doesn't capture collaborative-filtering signal.
+Fine-tuning an LLM directly on the catalog doesn't really solve this either. Generative recommenders that output item names can hallucinate titles that don't exist in the catalog, and they're expensive and slow to serve. Indeed's fine-tuned GPT-3.5 recommender took [6.7 seconds per inference](https://eugeneyan.com/writing/recsys-llm/), which was too slow for online serving, so they ended up replacing it with a lightweight classifier in production. [Spotify's generative-retrieval research](https://research.atspotify.com/2024/10/bridging-search-and-recommendation-with-generative-retrieval) also found it consistently lagged specialized baselines like SASRec and BERT4Rec, probably because text similarity alone doesn't capture collaborative-filtering signal.
 
 ## Who it's for
-The first case is cold start. Most recommenders need weeks of clicks before they're any good. My model was built to skip that: a handful of liked movies is enough, with no retraining and no user-ID lookup. And typing in a few movies you liked is exactly what a chat box is good for.
+The first use case is cold start. Most recommenders need weeks of clicks before they get decent. My model was built to avoid that: a handful of liked movies is enough, with no retraining and no user-ID lookup, and typing in a few movies you like is a natural fit for a chat box.
 
-The second case is a user who already has a history but wants something outside it. "Something to watch with my nephew this weekend" or "movies like Rashomon but not so bleak" won't show up in a For You row, and there's no title to type into a search bar. In the Ask tab you just describe it and get a board of movies back.
+The second use case is someone who already has a watch history but wants something outside it. Requests like "something to watch with my nephew this weekend" or "movies like Rashomon but not so bleak" won't show up in a For You row, and there's no single title to type into a normal search bar. In the Ask tab you just describe what you want and get a board of movies back.
 
-From a business point of view:
+From a product point of view, this helps with a few things:
 
-- New users: a good result on day one instead of after weeks of clicks, which cuts churn.
-- High-intent users: they know what they want but can't name a title, so the search bar fails them. A sentence is enough for Ask.
-- Explainability: the extraction already exists, so showing it back to the user costs nothing.
-- Fuzzy input: misspellings, half-remembered titles, "I don't know exactly what I want."
-- Steering: users can push the results where they want without waiting for the algorithm to catch on.
+- New users: decent recommendations on day one instead of after weeks of clicks, which helps retention.
+- High-intent users: they know what they're in the mood for, just not a specific title, so normal search doesn't help them.
+- Explainability: since the LLM extracts structured fields anyway, showing them back to the user is free.
+- Messy input: typos, half-remembered titles, or vague "I'm not totally sure what I want" requests.
+- Steering: users can push recommendations in a specific direction right away instead of waiting for the algorithm to adapt.
 
 ## How it works
-A small hosted LLM sits in front of a trained two-tower movie recommender. You type something like "classic samurai films full of sword duels and honor" or "movies directed by Akira Kurosawa, like Rashomon, Ran, and Ikiru", and Claude Haiku fills in one structured object behind the scenes: liked titles, genres, people, mood, and hard constraints like a year range or a minimum rating. A deterministic pipeline then turns that object into weighted movie anchors, hard filters and re-rank terms. The trained model does all the retrieval and scoring. Nothing generative touches the ranking.
+A small hosted LLM sits in front of my trained two-tower movie recommender. When you type something like "classic samurai films full of sword duels and honor" or "movies directed by Akira Kurosawa, like Rashomon, Ran, and Ikiru", Claude Haiku fills in one structured JSON object behind the scenes: liked titles, genres, people, mood, and hard constraints (like a year range or minimum rating). A deterministic pipeline then converts that object into weighted movie anchors, hard filters, and re-rank terms. The trained recommender handles all of the retrieval and scoring, without any generative step touching the ranking.
 
-I tuned the prompt and the resolution logic on 500 synthetic queries (generated to look like what a user would type) plus my own manual testing. That took the 'good board' rate from 32.0% to 50.8%, where a 'good board' is one that an LLM judge and my own review both agreed matched what the query asked for.
+I tuned the prompt and resolution logic using 500 synthetic queries (generated to look like real user inputs) plus my own manual testing. That bumped the 'good board' rate from 32.0% to 50.8%, where a 'good board' means both an LLM judge and my own review agreed the results matched what the query asked for.
 
 <p align="center">
   <img src="/blog/assets/AskTabLLM/fig1_landing.png" alt="The Ask tab: a chat-style search bar, a row of theme pills, a second row of related pills once a theme is open, and a results grid below" width="820">
 </p>
 
-*Click the suggested prompt "Samurai duels & honor" and a board of samurai films shows up below (Seven Samurai, Yojimbo, Musashi Miyamoto, Rashomon, Throne of Blood). The click also opens a second row, "Riffing on: Samurai duels & honor," with six related pills including "Directed by Kurosawa."*
+*Clicking the suggested prompt "Samurai duels & honor" returns a board of samurai movies below (Seven Samurai, Yojimbo, Musashi Miyamoto, Rashomon, Throne of Blood) and opens a second row of related pills like "Directed by Kurosawa."*
 
 ## The LLM never ranks anything
-An LLM can't rank a catalog of thousands of movies by itself. It can't reliably score anything beyond the few titles it can name, and there's no guarantee the titles it lists are even in the corpus. So I never ask it to. Its text never reaches the user either: there's no AI-written answer or chatbot reply anywhere in the app. The LLM's job ends once the structured object is filled in, and everything after that is the recommender. You can check this yourself with the "Show raw extraction" toggle:
+An LLM can't rank a catalog of thousands of movies on its own. It can't reliably score items beyond the few titles it happens to recall, and there's no guarantee those titles are even in your corpus. Because of that, I don't ask it to rank anything, and its text is never shown to the user either (there is no chatbot reply anywhere in the app). Once it fills in the structured JSON object, its job is done and the recommender takes over. You can inspect the exact output using the "Show raw extraction" toggle:
 
 <p align="center">
   <img src="/blog/assets/AskTabLLM/fig3_raw_extraction.png" alt="The Ask tab's debug expander open, showing the LLM's actual structured JSON output for a query about films directed by Akira Kurosawa" width="820">
 </p>
 
-*"Under the hood," normally collapsed. `liked_items` resolved to exact titles with years, and a nested `hard_constraints.require_people` field has the director's name. This is the whole LLM output for the query above: tool-call arguments, no prose.*
+*"Under the hood" (collapsed by default): `liked_items` resolved to exact titles with years, and `hard_constraints.require_people` holds the director's name. That's the entire LLM output for the query above (just tool-call arguments, no generated text).*
 
 ## Cost
-Each live query is one Haiku call: about 12k tokens of system prompt and schema, a short user query, and up to 300 tokens back. At Haiku 4.5's list price (\$1/M input tokens, \$5/M output tokens), a cold call with no cache hit costs about \$0.017. A warm call hits the 5-minute prompt cache on that 12k-token prefix and costs about \$0.003, roughly 6x cheaper (a cache read is a tenth of the normal input price, and writing the cache costs a one-time 1.25x premium). With the rate caps (20 queries per session, 60 per day across all visitors), the worst case where every call misses the cache is about \$1/day for the whole public demo, and caching keeps it well under that.
+Each live query makes one Haiku call: roughly 12k tokens of system prompt and schema, the short user query, and up to 300 output tokens. At Haiku 4.5's list price (\$1/M input tokens, \$5/M output tokens), a cold call with no cache hit costs around \$0.017. A warm call hits the 5-minute prompt cache on that 12k-token prefix and drops to around \$0.003, about 6x cheaper (cache reads cost 1/10th of the normal input rate, with a one-time 1.25x write cost). With the demo's rate caps (20 queries per session, 60 per day across all visitors), the worst case where every single call misses the cache is about \$1/day total, and caching keeps it well below that.
 
-At product scale it's a different story. 10k daily users sending a couple of free-text queries each is 20k calls a day, or \$2k-\$10k a month depending on the cache hit rate. At that point it's worth skipping the call whenever you can. Semantic caching (GPTCache, Redis LangCache) catches near-duplicate queries and reuses the earlier extraction instead of calling the model again. You could also mine the query logs and pre-resolve the most common queries into that same cache, which basically turns the demo's hand-picked pills into a lookup table nobody has to maintain.
+At real product scale the math changes a lot. If 10k daily users each send two free-text queries, that's 20k calls a day, or \$2k–\$10k a month depending on your cache hit rate. At that point you want to avoid hitting the LLM whenever possible. Semantic caching (like GPTCache or Redis LangCache) lets you reuse earlier extractions for near-duplicate queries, and you could also mine query logs to pre-resolve the most common searches into that cache (basically turning the demo's hand-picked pills into an automated lookup table).
 
 ## What I learned
-- Few-shot examples worked better than more instructions. One keyword-routing bug survived every rule I wrote for it, then went away once I added worked examples to the prompt.
-- Extended thinking didn't help. Filling in a schema is a narrow extraction task, so I used forced tool use with thinking off. It's cheaper and I never saw it hurt accuracy.
-- Haiku seems to be enough, but I never tested a bigger model head-to-head. My reasoning is that the task is filling in a schema (not long chain-of-thought), and Haiku is roughly 3x cheaper than Sonnet and 5x cheaper than Opus at list price.
-- The metadata matters more than the model. Person, studio and keyword filters only work because there's a scraped metadata table for the LLM's output to match against. Before I had those tables, a request like "directed by Kurosawa" had nothing to match, and the extraction just silently dropped it and answered the rest of the query.
-- Some queries still fail. Named titles, directors, genres and concrete themes ("chess", "heist", "time loop") work reliably. Mood-only requests, places like "movies set in Rome", and very niche keywords don't. If a keyword only matches a few films in the whole corpus, all of them show up whether they fit or not, because there's nothing else to rank.
+- Few-shot examples beat adding more rules to the prompt. I had a keyword-routing bug that survived every explicit instruction I added, then went away as soon as I put worked examples into the prompt.
+- Extended thinking didn't help. Filling out a fixed schema is a narrow extraction task, so I used forced tool use with thinking turned off. It's cheaper and didn't hurt accuracy.
+- Haiku seems like enough, though I didn't benchmark a larger model head-to-head. Since it's just schema extraction (not multi-step reasoning), Haiku is roughly 3x cheaper than Sonnet and 5x cheaper than Opus at list price.
+- Having good metadata mattered more than the LLM itself. Person, studio, and keyword filters only work because I scraped a metadata table for the extracted fields to match against. Before I added those tables, a query like "directed by Kurosawa" had nothing to match against, so the pipeline just dropped the director constraint and answered the rest of the prompt.
+- Plenty of queries still fail. Named titles, directors, genres, and concrete themes ("chess", "heist", "time loop") work pretty reliably, while mood-only prompts, settings like "movies set in Rome", and very niche keywords don't. If a keyword only matches a handful of movies in the whole catalog, all of them end up on the board whether they fit well or not because there's nothing else to rank.
 
 ## More examples
 Here are six of the theme pills, each paired with one of the related pills it opens. Expand any of them to see the prompt and the top 5 posters:
